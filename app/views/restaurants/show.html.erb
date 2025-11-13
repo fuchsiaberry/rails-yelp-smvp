@@ -1,0 +1,23 @@
+<h1> <%= @restaurant.name %></h1>
+
+<p>Category: <%= @restaurant.category %></p>
+
+<p>Address: <%= @restaurant.address %></p>
+
+<p>Phone number:<%= @restaurant.phone_number %></p>
+
+
+<p><strong>Reviews</strong></p>
+<ul class="list-group">
+  <% @restaurant.reviews.each do |review| %>
+    <li class="list-group-item">
+      <%= "⭐" * review.rating %>  <%= review.content %>
+      <%= link_to "Delete",
+      review_path(review),
+      data: {turbo_method: :delete, turbo_confirm: "You are about to delete the review"} %>
+    </li>
+  <% end %>
+</ul>
+
+<p><%= link_to "Home", restaurants_path, class: "btn btn-primary" %></p>
+<p><%= link_to "Write a review", new_restaurant_review_path(@restaurant), class: "btn btn-primary" %></p>

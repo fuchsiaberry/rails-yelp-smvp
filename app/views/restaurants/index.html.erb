@@ -1,0 +1,18 @@
+<div class="text-center">
+  <h1>London's Best Restaurants</h1>
+</div>
+<div class="text-center">
+  <ul class="list-group list-group-flush">
+    <% @restaurants.each do |restaurant| %>
+      <li class="list-group-item">
+        <%= link_to restaurant.name, restaurant_path(restaurant),
+        class:"link-dark link-underline-opacity-0" %> ~ <%= restaurant.category %>
+      </li>
+    <% end %>
+  </ul>
+</div>
+<div class="text-end">
+  <p>
+    <%= link_to "Add a Restaurant", new_restaurant_path, class: "btn btn-primary" %>
+  </p>
+</div>
